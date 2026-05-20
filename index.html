@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Fun Facts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            max-width: 600px;
+            text-align: center;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .fact-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            line-height: 1.6;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fact-counter {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Fun Facts 🎉</h1>
+        <div class="fact-counter">Fact <span id="current">1</span> of <span id="total">10</span></div>
+        <div class="fact-box" id="factDisplay"></div>
+        <button onclick="getRandomFact()">Get Another Fact</button>
+    </div>
+
+    <script>
+        const facts = [
+            "Honey never spoils. Archaeologists have found pots of honey in ancient Egyptian tombs that are over 3,000 years old and still perfectly edible!",
+            "A group of flamingos is called a 'flamboyance'.",
+            "Octopuses have three hearts – two pump blood to the gills, and one pumps it to the rest of the body.",
+            "Bananas are berries, but strawberries are not! Botanically speaking, berries develop from a single flower's ovary.",
+            "The shortest war in history was between Britain and Zanzibar in 1896. It lasted only 38 to 45 minutes.",
+            "Cats have over 230 bones in their bodies, while humans only have 206.",
+            "A day on Venus is longer than its year – it takes Venus 243 Earth days to rotate once, but only 225 days to orbit the sun.",
+            "Tardigrades (water bears) can survive in space without protection and can withstand extreme temperatures and pressure.",
+            "The Great Wall of China is not visible from space with the naked eye, contrary to popular belief.",
+            "Cleopatra lived closer to the invention of the iPhone than to the construction of the Great Pyramid of Giza."
+        ];
+
+        let currentIndex = 0;
+
+        function getRandomFact() {
+            currentIndex = Math.floor(Math.random() * facts.length);
+            const factDisplay = document.getElementById('factDisplay');
+            factDisplay.textContent = facts[currentIndex];
+            document.getElementById('current').textContent = currentIndex + 1;
+        }
+
+        // Display a random fact on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('total').textContent = facts.length;
+            getRandomFact();
+        });
+    </script>
+</body>
+</html>
